@@ -26,10 +26,10 @@ ANALYSIS_BLOCKS = """### 图表
 
 COMPLETE_REPORT = f"""# 集团债务与融资分析报告
 
-## 1. 融资经营分析总览
+## 1. 融资经营总览
 报告基准日：2026-08-14；汇总币种：人民币；单位：万元；数据范围：集团主体。
 
-## 2. 高管决策摘要
+## 2. 管理决策摘要
 ### 授信经营
 1. 现状、变化、影响和管理动作。
 
@@ -46,47 +46,44 @@ COMPLETE_REPORT = f"""# 集团债务与融资分析报告
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 | 融资余额（人民币万元） | 270260 | 无可比数据 | 无可比数据 | 无可比数据 | 无可比数据 | 无可比数据 | 无可比数据 | 保持关注 |
 
-## 3. 需决策或协调事项
-无。
-
-## 4. 融资余额与结构
+## 3. 融资资源情况
 {ANALYSIS_BLOCKS}
 
-## 5. 融资成本与利率风险
+## 4. 融资余额及债务结构
 {ANALYSIS_BLOCKS}
 
-## 6. 授信与流动性
+## 5. 融资成本分析
 {ANALYSIS_BLOCKS}
 
-## 7. 债务到期墙
+## 6. 偿债能力分析
 {ANALYSIS_BLOCKS}
 
-## 8. 担保及或有风险
+## 7. 或有负债分析
 {ANALYSIS_BLOCKS}
 
-## 9. 建议与行动清单
+## 8. 后续跟踪内容及待办清单
 {ANALYSIS_BLOCKS}
 """
 
 REPORT_WITHOUT_MATURITY_WALL = COMPLETE_REPORT.replace(
-    f"## 7. 债务到期墙\n{ANALYSIS_BLOCKS}\n", ""
+    f"## 6. 偿债能力分析\n{ANALYSIS_BLOCKS}\n", ""
 )
 
-REPORT_WITH_ALIASES = COMPLETE_REPORT.replace("## 7. 债务到期墙", "## 7. 偿债高峰分析")
+REPORT_WITH_ALIASES = COMPLETE_REPORT.replace("## 6. 偿债能力分析", "## 6. 偿债高峰分析")
 
 USER_TEMPLATE_WITH_DISCLOSED_ADDITION = COMPLETE_REPORT.replace(
     "报告基准日：2026-08-14；",
     "用户模板：custom.docx；报告基准日：2026-08-14；",
 ).replace(
-    "## 2. 高管决策摘要",
-    "## 模板适配说明\n系统补充章节：债务到期墙。补充原因：原模板缺失。\n\n## 2. 高管决策摘要",
+    "## 2. 管理决策摘要",
+    "## 模板适配说明\n系统补充章节：偿债能力分析。补充原因：原模板缺失。\n\n## 2. 管理决策摘要",
 ).replace(
-    "## 7. 债务到期墙",
-    "## 7. 债务到期墙（系统补充章节）",
+    "## 6. 偿债能力分析",
+    "## 6. 偿债能力分析（系统补充章节）",
 )
 
 REPORT_WITH_UNDISCLOSED_ADDED_SECTION = USER_TEMPLATE_WITH_DISCLOSED_ADDITION.replace(
-    "系统补充章节：债务到期墙。补充原因：原模板缺失。", "系统补充章节：无。"
+    "系统补充章节：偿债能力分析。补充原因：原模板缺失。", "系统补充章节：无。"
 )
 
 
@@ -195,14 +192,14 @@ class ValidateReportStructureTests(unittest.TestCase):
 
         result = validate_report(report, aliases={})
 
-        self.assertIn("invalid_content_order:financing_structure", result["errors"])
+        self.assertIn("invalid_content_order:credit_liquidity", result["errors"])
 
     def test_analysis_section_requires_each_content_block(self):
         report = COMPLETE_REPORT.replace("### 分析说明\n现状、变化、原因、影响和建议。", "", 1)
 
         result = validate_report(report, aliases={})
 
-        self.assertIn("missing_content_block:financing_structure:narrative", result["errors"])
+        self.assertIn("missing_content_block:credit_liquidity:narrative", result["errors"])
 
     def test_complete_top_ten_disclosure_passes(self):
         report = COMPLETE_REPORT.replace(
@@ -217,14 +214,27 @@ class ValidateReportStructureTests(unittest.TestCase):
         result = validate_report(report, aliases={})
 
         self.assertTrue(result["valid"])
-        self.assertNotIn("incomplete_top10_disclosure:financing_structure", result["errors"])
+        self.assertNotIn("incomplete_top10_disclosure:credit_liquidity", result["errors"])
 
     def test_top_ten_requires_other_counts_sort_and_full_data_statement(self):
         report = COMPLETE_REPORT.replace("结构图。", "Top 10。", 1)
 
         result = validate_report(report, aliases={})
 
-        self.assertIn("incomplete_top10_disclosure:financing_structure", result["errors"])
+        self.assertIn("incomplete_top10_disclosure:credit_liquidity", result["errors"])
+
+    def test_kpi_can_live_in_overview_and_decisions_inside_summary(self):
+        start = COMPLETE_REPORT.index("| 指标")
+        end = COMPLETE_REPORT.index("## 3.")
+        kpi = COMPLETE_REPORT[start:end]
+        report = COMPLETE_REPORT[:start] + COMPLETE_REPORT[end:]
+        report = report.replace("## 2. 管理决策摘要", kpi + "## 2. 管理决策摘要")
+        report = report.replace("## 3. 融资资源情况", "### 需决策或协调事项\n无。\n\n## 3. 融资资源情况")
+        self.assertTrue(validate_report(report, {})["valid"])
+
+    def test_old_standalone_decision_chapter_rejected_for_standard_report(self):
+        report = COMPLETE_REPORT.replace("## 3. 融资资源情况", "## 需决策或协调事项\n无。\n\n## 3. 融资资源情况")
+        self.assertIn("invalid_standard_section_order", validate_report(report, {})["errors"])
 
     def test_cli_uses_alias_json_and_returns_success(self):
         with tempfile.TemporaryDirectory() as temp_dir:

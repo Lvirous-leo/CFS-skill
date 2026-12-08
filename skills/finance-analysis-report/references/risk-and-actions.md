@@ -1,55 +1,57 @@
-# Risk Assessment and Action Rules
+# 风险评估与行动规则
 
-## Threshold hierarchy
+## 阈值优先级
 
-Apply, in order:
+依次采用以下依据。
 
-1. Formal group risk appetite or treasury policy.
-2. Thresholds injected for the current run.
-3. Objective values, rankings, trends, and gaps without high/medium/low labels.
+1. 集团正式风险偏好或司库政策。
+2. 本次运行注入的阈值。
+3. 无授权阈值时，展示客观数值、排名、趋势和缺口。
 
-Identify the threshold source in the report. Do not introduce industry thresholds unless the user explicitly requests and authorizes a benchmark comparison distinct from group risk classification.
+报告注明阈值来源。仅在用户明确要求并授权行业对标时引用行业阈值，并将其与集团风险分级分别说明。
 
-## Maturity wall and liquidity closure
+## 到期墙与流动性覆盖
 
-For 7/15/30 days and at least 12 monthly buckets, show principal, reliably available interest, share of total financing, eligible cash, unconditionally drawable credit, committed refinancing, total coverage, and residual gap.
+对未来 7、15、30 天及至少 12 个按月期间，展示本金、可可靠取得的利息、占融资总额的比例、合格现金、无条件可提款授信、已承诺再融资、覆盖总额及剩余缺口。
 
 - `eligible_coverage = drawable_cash + unconditionally_drawable_credit + committed_refinancing_available_before_due_date`
 - `residual_gap = maturity_principal_and_included_interest − eligible_coverage`
 
-Distinguish gross maturity pressure from residual uncovered pressure. Do not call a large maturity uncontrollable when eligible coverage closes it.
+分别说明到期资金需求及覆盖后的剩余压力。合格资金覆盖到期需求时，按覆盖条件说明压力和执行风险。
 
-Exclude restricted or trapped cash, facilities expiring before the debt due date, unmet draw conditions, revocable limits outside the group definition, currency-incompatible funds without a conversion path, and financing that is only discussed or “principally agreed.”
+从覆盖来源中剔除受限或无法划转的现金、在还款前到期的授信、提款条件未满足的授信、不符合集团口径的可撤销额度、缺少折算路径的币种资金，以及仅在讨论或原则同意阶段的融资。
 
-Allocate each liquidity source once. For cumulative windows, subtract resources already assigned to earlier debt or state a documented allocation order. Do not double-count the same cash, facility, or refinancing across debts or periods.
+每项资金来源只分配一次。对于累计窗口，扣除已分配给更早到期债务的资源，或说明资金分配顺序。按债务和期间核对现金、授信及再融资是否重复计入。
 
-## Other risk dimensions
+可用性标记冲突时，先核对限制和授权证据。确认覆盖须逐笔检查到账和还款时间。还款后才到账的资金需有单独证据证明存在过桥安排。无法确认主体、币种或日期匹配时，可展示参考性的汇总资源对比，省去已确认缺口指标。
 
-Assess lender, product, entity, currency and tenor concentration; fixed/floating structure and reset timing; facility utilization, expiry and conditions; guarantees, excess-shareholding exposure and contingent calls; term and currency mismatch; and data quality.
+## 其他风险维度
 
-Tie every risk statement to facts, thresholds, coverage and remaining uncertainty.
+评估机构、品种、主体、币种和期限集中度，固定／浮动利率结构与重定价时点，授信占用、有效期及提款条件，担保、超股比敞口及潜在代偿，期限和币种错配，以及数据质量。
 
-## Action evidence gates
+每项风险判断关联事实、阈值、覆盖范围和剩余不确定性。
 
-Every action must include: linked debt or issue, amount, currency, due date, funding source or channel, accountable entity/person, latest completion date, prerequisites, current status, and backup.
+## 行动证据要求
+
+使用[行动台账字段](report-schema.md#行动台账)。每项行动关联证据，必要事实或条件缺失时标为 `待核实`。
 
 ### 借新还旧
 
-Recommend only when a viable channel exists, approval/facility path is identifiable, expected proceeds precede maturity, currency is matched or convertible, and cost, tenor and security are acceptable. Count it as coverage only when committed and key conditions are met.
+建议前须确认渠道可行、审批或授信路径明确、预计到账早于到期、币种匹配或可转换，以及成本、期限和增信条件可接受。仅在已获承诺且关键条件满足时计入覆盖。
 
 ### 内部调拨
 
-Recommend only when internal cash is genuinely drawable by the target date after restrictions, minority interests, tax, FX, cross-border pooling, related-party and governance constraints. A subsidiary cash balance is not automatically group-drawable cash.
+建议前须确认内部资金在目标日前可实际动用，并核实限制、少数股东权益、税务、汇率、跨境资金池、关联交易及治理约束。子公司现金的集团可调拨性须单独验证。
 
 ### 动用授信
 
-Recommend only when the facility remains valid, amount is actually available, draw conditions can be met, currency is usable, and proceeds can arrive before maturity. Disclose commitment, revocability, cost, conditions and future facility headroom.
+建议前须确认授信有效、额度实际可用、提款条件可满足、币种可用、资金可在到期前到账。披露承诺状态、可撤销性、成本、条件及未来额度余量。
 
-## Status vocabulary
+## 行动状态
 
-- `已落实`: signed or approved, key conditions met, amount and timing verifiable.
-- `推进中`: owner and milestones exist, but some conditions remain.
-- `待核实`: critical facts or conditions are missing.
-- `备用方案`: activated only if the primary path fails.
+- `已落实` 需要证据表明行动已有保障或已经完成。融资事项须确认签署或审批、关键条件、金额及时间。
+- `推进中` 需要证据表明工作已启动，并有责任人及里程碑。部分条件仍待落实。
+- `待核实` 表示关键事实或条件缺失。
+- `备用方案` 在主方案失败时启用，备用期间不计入已承诺流动性。
 
-Never describe `推进中` or `待核实` funding as committed liquidity.
+已承诺流动性仅计入满足承诺和可用条件的资金。

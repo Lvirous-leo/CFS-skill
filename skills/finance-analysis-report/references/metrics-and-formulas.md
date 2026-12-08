@@ -1,72 +1,76 @@
-# Metrics and Formulas
+# 指标与公式
 
-For every metric disclose reporting date, scope, currency, unit, required inputs, formula, excluded records, and included-balance coverage. If a required field is missing or a denominator is zero, report `无法计算` and the reason.
+呈现指标时注明理解结果所需的时点、范围、币种、单位和计算口径。必要字段缺失或分母为零时，省去对应指标或比率。
 
-## Financing balance and structure
+## 融资余额与结构
 
 `financing_total = Σ valid outstanding balance converted to reporting currency`
 
-Show balance and share by entity, lender, product, currency, region, tenor, and fixed/floating rate. Retain original-currency values. Exclude an FX-missing currency from reporting-currency totals and disclose the excluded original amount.
+将有效未偿余额折算为报告币种后加总。按主体、机构、品种、币种、地区、期限和固定／浮动利率展示余额及占比。保留原币金额。汇率缺失的币种不纳入报告币种合计，并披露剔除的原币金额。
 
-## Weighted all-in financing cost
+## 加权综合融资成本
 
 `weighted_all_in_cost = Σ(balance_i × annualized_all_in_cost_i) ÷ Σ(balance_i)`
 
-Define whether each instrument cost includes contract interest, fees, underwriting, guarantees, hedging, and other charges. Do not combine incomparable cost bases. Separate interest and other costs when harmonization is unavailable. Disclose included financing balance and its share of total financing.
+明确各项融资成本是否包含合同利息、费用、承销、担保、套期保值及其他费用。按可比成本口径汇总。口径无法统一时，分别列示利息和其他成本。披露纳入计算的融资余额及其占总余额的比例。
 
-For floating debt, show benchmark plus spread, current observation date, next reset, cap/floor, and hedge status. Do not assume future LPR, SOFR, HIBOR, or any other benchmark.
+浮动利率债务应展示基准利率、加点、当前观察日期、下次重定价日、利率上下限及套保状态。未来 LPR、SOFR、HIBOR 等基准利率采用有依据的输入。
 
-## Credit facilities
+按明确期间内的实际提款日区分存量与新增融资。标明权重使用当前未偿余额还是提款金额，并保持口径一致。年化费率和期间实际支付费用分别列示。有可匹配数据时，按基准利率、加点、费用和融资结构解释成本变化。确认降本需要可比的对照情形、余额和持续时间。
 
-- `effective_total_credit = facilities valid on the reporting date under the group definition`
-- `credit_utilization = used_credit ÷ effective_total_credit`
-- `derived_available_credit = effective_total_credit − used_credit − restricted_or_unavailable_credit`
+## 授信
 
-Show direct system-available and derived available values together. Explain differences rather than overwriting either one. For liquidity coverage, use only facilities that remain valid through the target date, match or can convert currency, have satisfiable draw conditions, and meet the group definition of committed/drawable credit.
+- `effective_total_credit = facilities valid on the reporting date under the group definition`，按集团定义汇总报告日有效额度。
+- `credit_utilization = used_credit ÷ effective_total_credit`，即已用额度除以有效授信总额。
+- `derived_available_credit = effective_total_credit − used_credit − restricted_or_unavailable_credit`，即有效授信总额减去已用及受限或不可用额度。
 
-## Concentration
+并列展示系统直接返回的可用额度和推导值，并解释差异。纳入流动性覆盖的额度须在目标日有效，币种匹配或可折算，提款条件可满足，并符合集团关于承诺及可提款的定义。
+
+## 集中度
 
 - `top_one_share = largest category balance ÷ total financing balance`
 - `top_five_share = sum of five largest category balances ÷ total financing balance`
 - `HHI = Σ(category_share_i²)`
 
-State whether HHI uses a 0–1 or 0–10,000 scale. Calculate lender, product, entity, and currency concentration where inputs are complete. Apply qualitative labels only with authorized thresholds.
+说明 HHI 使用 0–1 还是 0–10,000 的刻度。输入完整时计算机构、品种、主体和币种集中度。定性风险标签须有授权阈值。
 
-## Period flows
+## 期间流量
 
-### Historical comparisons
+### 历史对比
 
-- Retain a dated snapshot for each current, month-on-month and year-on-year base, with consistent entity scope, currency/FX policy and metric definition.
-- `absolute_change = current − comparison`; `relative_change = absolute_change ÷ comparison` for a positive comparison base. If the base is confirmed zero, show the amount change and `不适用（基期为0）` for the rate. Missing is `无可比数据`, not zero. Explain any negative-base convention before calculating a relative rate.
-- For rates stored as fractions, percentage-point change is `(current − comparison) × 100` and BP change is `(current − comparison) × 10000`. If stored as percentage numbers, use the difference directly for percentage points and multiply by 100 for BP. Never mix storage conventions.
-- Preserve source precision through all calculations and round only for display; the workbook, chart, KPI table and narrative must share the same calculation inputs.
-- For stocks, label the exact as-of dates. A midmonth-to-prior-month-end comparison must be labeled as such, not represented as two completed months. For flows, compare equivalent durations (for example month-to-date against the same elapsed prior-month/prior-year interval), not a partial month against a full month.
-- Historical maturity and availability metrics require what was known and eligible at each historical date; do not back-project today's repayment or facility status as historical truth.
+- 保留本期、环比和同比的带日期快照，主体范围、币种及汇率政策、指标定义保持一致。
+- `absolute_change = current − comparison`。基期为正时，`relative_change = absolute_change ÷ comparison`。基期确认等于零时，只展示变化额。缺少基期时省去对应比较。基期为负时，先说明所用约定再计算相对变化率。
+- 利率按小数存储时，百分点变化为 `(current − comparison) × 100`，基点变化为 `(current − comparison) × 10000`。按百分数存储时，差值直接表示百分点，乘以 100 得到基点。计算前统一存储口径。
+- 计算保留源数据精度，展示时再舍入。工作簿、图表、KPI 表和文字使用相同的计算输入。
+- 存量指标标明准确的时点日期。月中与上月末比较时，明确两个时点。流量指标按等长区间比较，例如本月至今与上月或上年同期已过的等长区间。
+- 历史到期和可用性指标须依据各历史时点已知且符合条件的数据。当前还款和授信状态仅用于当前时点。
 
-- Weekly new financing uses actual draw/start date within the configured period and valid status under the group definition.
-- Weekly repayment uses actual principal payment date within the period. Show interest separately.
-- A scheduled payment without actual-payment status is not a completed repayment.
+- 每周新增融资按配置期间内的实际提款或开始日期及集团认可的有效状态统计。
+- 每周还款按期间内实际归还本金的日期统计，利息单列。
+- 还款完成须有实际付款状态作为依据。
 
-Reconcile opening balance, draws, principal repayments, FX movement, restructuring or scope movement, and closing balance when these components are available.
+组成项齐备时，核对期初余额、提款、归还本金、汇率变动、重组或范围变动及期末余额。
 
-## Near-term maturities and maturity wall
+## 近期到期与到期墙
 
-Aggregate unpaid principal and reliably available interest for the next 7, 15, and 30 calendar days from the reporting date, unless the group specifies a different day convention. Build at least 12 monthly buckets thereafter. Show principal and interest separately. Show overdue unpaid debt separately, and list debt with missing maturity dates as excluded coverage.
+从报告日起汇总未来 7、15、30 个自然日内未付本金和可可靠取得的利息，集团另有日数规则时按集团口径。另按月列出至少 12 个期间。本金、利息、逾期未付债务分别展示。列明因缺少到期日而未纳入到期分析的债务。
 
-## Guarantees
+## 担保
 
 `guarantee_balance = remaining responsibility on guarantees effective at the reporting date`
 
-Separate contractual maximum from remaining exposure. Calculate excess-shareholding guarantees only using the group formula, ownership percentage, and responsibility allocation. If any is missing, show guarantee exposure but report excess-shareholding guarantee as `无法计算`.
+担保余额为报告日有效担保的剩余责任，合同上限单列。超股比担保须依据集团公式、持股比例及责任分配计算。任一输入缺失时，只展示有数据支持的担保敞口。
 
-## Cash-debt ratio
+抵质押及受限资产应区分账面价值、评估价值、抵质押价值和关联债务。按资产 ID 去重后汇总，保留原币。资产金额和担保责任分别汇总。资产 ID 或价值缺失、台账覆盖不全时，说明范围限制。
 
-Use only the group-provided numerator and denominator. Without that definition, show available cash and relevant debt base components but do not label a self-selected ratio as “现金负债比”.
+## 现金负债比
 
-## Multi-currency rules
+使用集团提供的分子和分母定义。缺少定义时，按报告范围展示已有数据支持的可用现金及债务指标。
 
-- Show original currency and reporting currency together.
-- Use the approved rate source, rate type, date, and conversion direction.
-- Use reporting-date rates for stocks and the approved accounting/management rate for period flows.
-- Never add different currencies without valid conversion rates.
-- Separate currency exposure, natural hedge, and derivative hedge. Do not claim coverage when operating cash-flow or hedge data is absent.
+## 多币种规则
+
+- 同时展示原币和报告币种。
+- 使用已批准的汇率来源、类型、日期和折算方向。
+- 存量指标使用报告日汇率，期间流量使用批准的会计或管理汇率。
+- 跨币种加总须有有效折算汇率。
+- 分列币种敞口、自然对冲和衍生品对冲。覆盖结论须有经营现金流或对冲数据支持。

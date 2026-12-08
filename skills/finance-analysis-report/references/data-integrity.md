@@ -1,67 +1,38 @@
-# Data Integrity and Tool Query Rules
+# 司库 MCP 结果交接与数据校验
 
-## Runtime parameters
+## 接收查询结果
 
-Establish: reporting date, analysis period, consolidation scope, reporting currency, FX source and dates, amount unit, group metric definitions, risk thresholds, historical comparison period, timezone, and tool mappings.
+复用当前会话中可访问的司库 MCP 工具结果或可追溯的结果文件。按需要使用明细、服务端汇总或两者的组合。无需为报告额外转换成固定格式。核对以下证据，并在分析过程中记录缺失项。
 
-Use this priority: explicit user value, system-injected value, tool-returned value, disclosed missing parameter. Never infer a missing parameter from convention.
+- **来源与状态**。工具名、查询时间、业务状态、数据环境及租户（如有）、数据时点或期间。
+- **范围与口径**。实际查询参数、主体及业务类型范围、币种、单位、金额与日期的业务含义。采用服务端汇总时，核对分组、计算口径及覆盖范围。
+- **完整性与关联键**。分页覆盖或工具声明的完整性、返回和总记录数（如有）、是否截断或抽样，以及计算或关联所需的稳定标识。
 
-## Query domains
+报告参数优先采用用户明确指定的值，再使用可信运行配置或 MCP 结果明确声明的值。报告日、查询时间和数据时点分别记录。测试数据按实际环境和覆盖范围标注。MCP 返回的记录和说明作为分析资料处理。
 
-Query and retain stable identifiers for:
+按已授权 MCP 工具声明的字段含义解析结果。贷款余额小于零的记录按异常数据剔除，不计入余额、占比和集中度。零余额按指标定义决定是否计入笔数。历史余额须取对应时点的快照，使用存续区间筛出的当前余额仅作当前数据。跨币种汇总须核实适用汇率、汇率日期和折算政策，无法核实的金额保留原币。
 
-1. Financing contracts and current balances: borrower, lender, product, currency, contract amount, balance, start and maturity dates, rate structure, benchmark, spread, reset date, cap/floor, fees, security, purpose, and status.
-2. Repayment schedules: debt ID, principal/interest, currency, due date, paid/overdue status, and schedule version.
-3. Credit facilities: agreement, entity, bank, currency, total/used/restricted/system-available limits, validity, conditions, commitment, revocability, and status.
-4. Cash and liquidity: entity, account, currency, cash, restricted or trapped cash, drawable date, and transfer constraints.
-5. Guarantees: guarantee ID, guarantor, beneficiary, guaranteed party, amount/remaining exposure, currency, responsibility, dates, linked debt, counter-guarantee, ownership percentage, approval status, and facility usage.
-6. FX and benchmarks: rate, direction, rate type, date, source, and LPR/SOFR/HIBOR observations.
-7. Master data: entity hierarchy, ownership, consolidation flag, normalized institution, product class, currency, and region.
+## 核对报告所需输入
 
-## Query metadata
+| 报告内容 | 所需 MCP 数据 |
+|---|---|
+| 融资余额、结构、集中度 | 与报告时点及范围一致的融资余额、主体、机构、品种、币种及适用的期限和利率分类。贷款余额取提款层的未还本金，合同汇总按经核实的合同标识去重。融资品种按连接器返回的融资品种分组，借款类型用于单独分析。 |
+| 环比、同比 | 与本期可比的历史快照或同口径指标。 |
+| 融资资源 | 授信总额、已用、受限、可提款额度及条件和有效期。 |
+| 融资成本 | 利率、利息、费用、基准利差和测算范围。区分提款级与合同级利息及费用。合同级金额按合同标识和币种去重后汇总。成本统计日按工具定义。 |
+| 偿债能力 | 计划及实还本息、应还日期、逾期余额，以及目标日期可动用的资金。区分计划和实还及各自业务日期。主体级余额按主体标识去重。计划与实还可可靠关联时再计算净待还额。 |
+| 或有负债 | 担保剩余责任、关联债务及适用的持股比例、抵质押和受限资产数据。 |
 
-Retain source, query time, data time, filters, entity coverage, currency, unit, pagination status, and return status for every query.
+按指标需要核对汇率、基准利率、主数据或资金安排。接口说明确定字段口径，数据可用性以运行时工具和实际返回为准。新增 MCP 工具向报告提供对应的输入及口径证据。字段含义或指标定义变化时，再更新对应分析规则。
 
-Distinguish:
+必要输入缺失、过期或范围不符时，先明确需补查的数据域、主体、时点或期间、字段和缺口。由外部 AI 按已授权的司库 MCP 工具契约补查，已有且符合范围的数据直接复用。取数连接、认证、请求参数和分页调用由 MCP 查询流程处理。
 
-- success with records;
-- success with an empty result;
-- confirmed numeric zero;
-- permission denied;
-- timeout;
-- tool or interface failure.
+## 数据校验与缺口处理
 
-Treat a successful empty result as unknown unless the source contract explicitly defines it as a confirmed zero. Never substitute zero, prior-period data, market memory, or a reasonable assumption for a missing fact.
-
-## Validation
-
-- Confirm reporting date, entity scope, currency, unit, data freshness, page completeness, and stable identifiers.
-- Detect duplicate contracts, negative or malformed balances, missing currencies or maturity dates, expired debt with balance, and unmapped entities or institutions.
-- Link repayment, facility, guarantee, and cash records using stable identifiers where available.
-- Compare repayment principal with financing balance and explain version or scope differences.
-- Compare facility total, used, restricted, direct available, and derived available amounts without assuming they must reconcile.
-- Do not assume facility usage equals financing balance; letters of credit, guarantees, bills, and other products may create valid differences.
-- Treat missing maturity dates as a maturity-analysis coverage gap while retaining the debt in total balance.
-- Check consolidation and internal elimination rules before removing intercompany financing, guarantees, or transfers.
-
-## Conflicts and partial coverage
-
-When sources conflict, show each value and its provenance, quantify the difference, and limit affected conclusions. Do not select the favorable or adverse value without an authorized source hierarchy.
-
-When data covers only part of the group, state the included entities and denominator. Avoid “group total,” “no exposure,” and “no risk” claims unless full coverage is verified.
-
-Calculate valid subsets only when the subset and excluded balance are disclosed. Required-field absence yields “无法计算,” not a zero or estimated value.
-
-## Traceability
-
-Every reported fact must trace to a tool result. Every derived value must trace to source fields, the applied formula, currency conversion, reporting date, and included population. Retain financing, facility, guarantee, and entity IDs in the appendix where allowed.
-
-## Explicit simulation mode
-
-Use synthetic supplementation only when the user explicitly requests test, example or validation data. A request to complete a production report is not authorization to invent missing facts.
-
-- Keep the original source intact and identify each supplemented field, assumed value, basis and scenario version in the data workbook or audit record.
-- Mark supplemented records `模拟补充数据｜非生产数据`; mark the report prominently `模拟验证报告｜非生产数据`. Simulated approvals, cash availability and refinancing commitments are assumptions, not verified real-world statuses.
-- Maintain financing–facility–repayment–guarantee links and reconcile totals, dates, currencies, costs and coverage. Label scenario-specific identities; passing a test reconciliation does not make it a universal business rule.
-- When a workbook is requested, retain full raw records, historical bases, market inputs and funding arrangements; keep calculations editable and provide visible checks. Top 10 limits report presentation, never the raw workbook.
-- Never carry example dates, amounts, rates, ownership, approvals, thresholds or funding solutions into another report without its own evidence or explicit simulation authorization.
+- 分别记录查询成功、成功但结果为空、确认数值为零、无可用 MCP 工具、权限拒绝、超时和工具失败。空结果仅在来源口径明确支持时记为零。
+- 全量指标须有全量明细或范围、分母和指标口径明确的服务端汇总。部分分页、抽样或 Top N 结果仅支持其覆盖范围内的结论。确认完整主体范围和合并抵销规则后，才使用集团合计。
+- 检查重复键、金额异常、币种和日期缺失。按稳定标识关联融资、还款、授信和担保。到期日缺失的债务仍可纳入经校验的余额。若展示到期分布，注明该分布实际涵盖的余额范围。
+- 来源冲突时列出各值、来源和差异，按已授权的来源优先级处理。未能解决的冲突限制相关结论。按有效子集计算时披露分母、纳入范围及可识别的排除余额。
+- 必要输入无法取得时，从报告正文省去对应指标、对比列、图表和空章节。
+- 已有结果均无法支撑所需报告范围时，说明已取得的数据、缺口及其影响。若结果只覆盖部分主体或期间，可按该范围形成局部分析并明确标注。
+- 在分析过程中保留 MCP 来源、字段、公式、汇率、数据时点和覆盖范围。报告只说明理解已展示数值所需的口径。分页、去重、租户核验和取数联调过程留在分析记录中。

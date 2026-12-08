@@ -1,180 +1,160 @@
-# Financing Analysis Report Schema
+# 融资分析报告模板规范
 
-Use a nine-section report that starts with financing operations, then presents executive decisions and finance-team evidence. If a user Word template is active, map its headings to these semantic modules and preserve every required module.
+以下八部分为报告的结构基准。先按模板建立大纲，在分析过程中逐项核对章节、指标和维度是否有已取得的数据或可可靠推导的结果。保留有数据支持的章节和分析项，再省去无数据的指标、对比列和整节无数据的模块。保留所选模块的相对顺序。使用 Word 模板时按同一原则映射模块。除非用户后续明确提出，否则不包含预算或预算差异内容。
 
-## Required modules
+交付前用模板逐项复核数据覆盖。总览有可计算指标时放本期 KPI 表。有足以提炼的经营发现和管理建议时保留管理决策摘要。融资余额明细可支撑机构或期限分析时，在债务结构中补齐对应维度。机构名称未标准化时按明细所列名称汇总。按明细到期日分布的是当前余额，实际应还本息和逾期状态依据还款计划及流水。仅在分析过程中记录模板覆盖和省略依据。
 
-1. **融资经营分析总览**: one-sentence overall judgment; core operating metrics; reporting date, consolidation scope, reporting currency and unit; metric-level coverage and limitation notices.
-2. **模板适配说明**: required only when a user template is used; list template identity, parsing state, retained sections, system additions, local style fallback, ambiguity and ignored unsafe objects.
-3. **高管决策摘要**: structured management narrative and comparison-oriented KPI table.
-4. **需决策或协调事项**: approval or cross-entity/external coordination, latest decision date and consequence of delay.
-5. **融资余额与结构**: entity, lender, product, currency, tenor, fixed/floating structure, concentration, weekly flows and anomalies.
-6. **融资成本与利率风险**: weighted cost, cost coverage, fee basis, fixed/floating split, LPR/SOFR/HIBOR exposure and reset timing.
-7. **授信与流动性**: effective, used, restricted, direct available, derived available, utilization, facility expiry/conditions and 7/15/30-day coverage.
-8. **债务到期墙**: overdue items, 12-month principal/interest, concentration, eligible coverage, residual gap, actions and backups.
-9. **担保及或有风险**: remaining exposure, contractual cap, parties, responsibility, dates, counter-guarantee, excess-shareholding status, potential calls and facility use.
-10. **建议与行动清单**: evidence-bound recommendations and accountable execution fields.
+## 业务模块
 
-The standard report has nine numbered business sections because the conditional template-adaptation statement is not numbered as a standard business section.
+1. **融资经营总览**：融资余额、可用授信、综合融资成本及近期待还；总体结论、对比分析 KPI 表、报告日、范围、币种／单位及相关限制。
+2. **管理决策摘要**：按融资经营、授信经营、成本经营、风险事项分点编号描述，重大审批或协调请求作为本部分的子章节。
+3. **融资资源情况**：授信总额、已用、未用、受限及真正可提款额度；续授信、提款限制和在途融资项目。在途融资不等于已承诺的流动性来源。
+4. **融资余额及债务结构**：按主体、融资机构、品种、币种及期限分析。品种结构按融资品种字段分类，逐个原币展示余额及币种内占比。按数据支持情况说明短债、集中度及余额变化，展示实际提款、还款及可勾稽的余额变动桥接分析。
+5. **融资成本分析**：存量融资与同期间新增融资；利息与费用；基准利率与加点；固定／浮动利率结构及有证据支持的降本效果。
+6. **偿债能力分析**：单列逾期事项，展示未来 7／15／30 天本金及利息、连续 12 个月到期墙、合格资金来源、时间／主体／币种匹配及剩余资金缺口。
+7. **或有负债分析**：担保与超股比担保敞口、抵质押及受限资产；区分剩余担保责任、合同限额和已受限现金。抵质押数据缺失不等于零。
+8. **后续跟踪内容及待办清单**：融资落地、债务置换、内部调拨及整改；列明金额、责任人、期限、前置条件、状态和备选方案。只有存在上期行动台账时才比较历史事项进展。
 
-## Section 1: 融资经营分析总览
+**模板适配说明**仅在使用上传模板时出现，不参与业务章节编号：说明解析状态、保留章节、系统补充内容、局部样式回退、歧义及忽略的不安全对象。不另设决策事项、债务到期墙、数据质量或方法说明章节。
 
-Start with the management outcome, not a metadata chapter.
+## 第一部分：融资经营总览
 
-- Give a one-sentence overall judgment.
-- Explain the operating meaning of financing balance, weighted financing cost, credit balance and utilization, available credit, 30-day maturities, guarantee exposure and cash-debt ratio when supported.
-- State reporting date, consolidation scope, reporting currency and unit compactly in the opening block.
-- Put missing, conflicting, stale or partial coverage beside the affected metric or in a limitation note at the end of this section.
-- Show `无法计算` and the missing required fields when a metric cannot be calculated. Never convert missing data into zero.
+以管理结论开篇，不以报告元信息章节开篇。
 
-## Section 2: 高管决策摘要
+- 用一句话给出总体判断。
+- 在数据支持时，解释融资余额、加权融资成本、授信规模及使用率、可用授信、30 天待还、担保敞口和现金负债比的经营含义。
+- 在开头紧凑说明报告日、合并范围、报告币种和单位。
+- 只展示有数据支持的指标。按实际数据范围注明业务口径。
 
-### Management narrative
+## 第二部分：管理决策摘要
 
-Use these four subheadings and write each in the sequence current state, comparison, impact and management action:
+### 经营管理描述
 
-1. **授信经营**: scale, utilization, drawable reserve, expiry and conditions.
-2. **融资经营**: balance, product, tenor, lender/entity structure, new draws, repayments and concentration.
-3. **成本经营**: weighted cost, fixed/floating exposure, benchmark exposure and comparable cost movement.
-4. **风险事项**: overdue debt, maturity wall, residual liquidity gap, guarantees, currency exposure and material data limitations.
+用一句话概括报告日最需要管理层推进的资金决策及其优先顺序。优先选取临近决策期限、影响资金安排或涉及多个经营主题的事项，例如同一批到期债务。各主题按证据引用同一主体、币种、金额和对应日期，分别说明该事项的结构影响、可用资金、方案成本和执行条件。
 
-Use `无可比数据` when no validated comparison period exists. Do not infer a trend from one period.
+1. **融资经营**。分析融资结构能否支撑偿付安排。结合主体、机构、融资品种、币种和到期日，识别集中度是否在同一笔或同一批债务上叠加，并核对对应主体、币种和日期的已确认资金。具备依据时，比较原机构续作、第二资金渠道或错峰偿付对覆盖金额、机构集中度或单日偿付峰值的影响。仅有余额占比时，说明集中在哪些债务及其管理含义。超限判断使用已确认的管理阈值。
+2. **授信经营**。将额度对应到具体债务或资金窗口，核对借款主体、币种、有效期、提款条件、审批进度和预计到账日。区分可按期动用的额度与待落实额度。按对偿付的贡献安排续授信、提款或备用额度的优先顺序。现金和其他资金来源覆盖均已确认时，可量化扣除已确认覆盖后的缺口。
+3. **成本经营**。围绕相关债务比较可行方案。按可比币种、金额、期限和计息口径比较利息、费用、保证金占用及现金流时点。有数据时，量化定价或期限变化对融资成本及单日偿付峰值的影响。只有存量成本数据时，聚焦成本贡献或重定价敞口。异常值或覆盖不足会影响方案排序时，指出受影响的判断和需确认的定价条件。
+4. **风险事项**。聚焦会改变资金安排或需要管理层介入的事项，例如到账晚于偿付、续授信条件未落实、大额还款计划待确认或担保责任即将到期。说明触发条件、涉及金额、最晚决策时点及可行的备选安排。批准、到账和解除等状态以已确认事实为准。
 
-Under each management heading, use numbered points restarting at 1, each in its own paragraph. Start points with a short topic label such as `规模变化` or `管理动作`. Keep evidence and its implication together; do not force separate empty points when information is unavailable. In Word use native numbering, not manual digits separated by soft line breaks.
+有同口径历史数据时才写对比。有时间序列证据时才判断趋势。
 
-### Core KPI table
+每个有数据支持的小标题下使用编号分点，均从 1 重新开始，每点独立成段。每点用能概括判断的短语开头，在同一段交代现状、经营影响和建议。数据支持时明确处理对象、金额、最晚时点和可核验的结果。尚待确认的方案写明关键条件及其对决策的影响。融资结构判断与业务优化动作直接写入相关主题。Word 中使用原生编号列表。
 
-Use exactly these columns:
+### 核心 KPI 表（放在第一部分，第二部分不重复）
+
+基础列为指标（含币种/单位）和本期。按需要添加管理判断。下表列出两种对比均可计算时的列顺序。
 
 | 指标（含币种/单位） | 本期 | 环比期 | 环比变化额 | 环比变化率 | 同比期 | 同比变化额 | 同比变化率 | 管理判断 |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 
-- Put currency and unit in the metric name, for example `融资余额（人民币万元）`.
-- Do not include separate `币种/单位` or `定义/覆盖` columns.
-- Use the explicitly configured prior-month/comparable-period basis for 环比 and the same date or comparable period in the prior year for 同比; state both comparison dates and ensure metric definitions, scope, currency and units are consistent. Do not silently label a previous weekly report or an unequal flow interval as monthly 环比.
-- If either comparison base is unavailable, use `无可比数据` in that base's value, absolute-change and change-rate cells without suppressing the other valid comparison.
-- Put formula, definition, coverage and limitations in a table note or the related narrative.
-- Include these eight core metrics: financing total, weighted all-in financing cost, future 30-day maturity principal, unconditionally available credit, 30-day confirmed funding gap, guarantee balance, excess-shareholding guarantee amount and cash-debt ratio. Show `无法计算` with the missing inputs beside an unsupported metric rather than omitting it or substituting zero.
-- Distinguish future 30-day principal from overdue principal, interest and the combined gross funding requirement. Do not use these as interchangeable comparison series.
-- For rate metrics, label absolute changes as percentage points or BP; relative change remains a percentage. Calculate from full-precision inputs, not the displayed rounded values. Use the same inputs and formulas in Excel and narrative.
-- Keep all nine KPI columns legible. In Word prefer an appropriate landscape section or deliberate column widths and repeated table headers over shrinking the text excessively. Preserve a supplied template where feasible.
+- 将币种和单位合并到指标名称，例如 `融资余额（人民币万元）`。
+- 不单独设置 `币种/单位` 或 `定义/覆盖` 列。
+- 环比采用明确配置的上月／可比期间口径；同比采用上年同日或可比期间口径。明确两个对比日期，并确保指标定义、范围、币种和单位一致。不得将上期周报或时长不等的流量区间直接标为月度环比。
+- 分别判断环比、同比能否计算。整张表没有某类对比时，省去该组列。不同指标的比较口径不一致时，按比较可用性分表或在对应指标旁展示有效对比。
+- 公式、定义、覆盖范围和限制放在表下注释或相关文字说明中。
+- 按数据选择核心指标，例如融资总余额、加权综合融资成本、未来 30 天到期本金、无条件可用授信、30 天已确认资金缺口、担保余额、超股比担保金额和现金负债比。仅列入可计算的指标。
+- 区分未来 30 天本金、逾期本金、利息及合并后的总资金需求，不得将其混用为同一对比序列。
+- 比率指标的绝对变化用百分点或基点（BP）标注，相对变化仍用百分比。基于完整精度输入计算，不使用展示时已四舍五入的数值。Excel 与文字结论使用相同输入和公式。
+- 保证所选 KPI 列清晰可读。Word 优先采用适当的横向分节、合理列宽及跨页重复表头，避免过度缩小字号。在可行范围内保留用户模板。
 
-## Section 3: 需决策或协调事项
+## 第二部分内嵌：需决策或协调事项
 
-Include only items requiring management approval, cross-entity coordination or external confirmation. Use columns: item, evidence, decision/coordination required, latest decision date, accountable party and consequence of delay.
+仅包含需要管理层审批、跨主体协调或外部确认的事项。使用以下列：事项、依据、需决策／协调内容、最晚决策日期、责任方、延迟影响。
 
-## Sections 4-9: 图表—明细表—分析说明
+## 专题模块的图表、明细表和分析说明
 
-Use the following ordered subheadings in every standard-report section from 融资余额与结构 through 建议与行动清单:
+专题模块按内容需要使用以下小标题，并保留所选小标题的相对顺序。
 
 1. **图表**
 2. **明细表**
 3. **分析说明**
 
-### Chart requirements
+### 图表要求
 
-- Put the most decision-useful trend, structure, concentration or coverage relationship first.
-- Include subject, currency/unit and reporting date in the chart title or immediate caption.
-- State scope, coverage and relevant limitations below the chart.
-- Reconcile every chart value to the following detail table.
-- Pair each visual with its matching table and then its explanation. For multiple dimensions, repeat this local pairing or clearly label each chart/table pair; do not put unrelated tables beneath a chart without explaining the additional dimension.
-- Use actual quantitative charts for quantitative findings. A generic flowchart is not a substitute for a financing balance, cost or maturity chart. Where rendering is unavailable, provide the chart data and explicitly disclose that limitation.
-- When rendering is unavailable, provide structured chart data and the recommended chart type.
-- When data is insufficient for a meaningful chart, keep the chart subsection and write `数据不足，未生成图表` with the exact missing fields. Never create illustrative values.
+- 优先展示最有助于决策的趋势、结构、集中度或资金覆盖关系。
+- 图表标题或紧邻说明中包含主题、币种／单位和报告日。
+- 图下说明范围、覆盖情况及相关限制。
+- 每个图表数值须与下方明细表勾稽一致。
+- 每张图与对应表格、说明成组排列。分析多个维度时，重复此成组结构，或清晰标识每组图表对应关系；不得在图下放置无关表格而不解释新增维度。
+- 定量结论使用真实定量图表。通用流程图不能替代融资余额、成本或到期图。无法渲染时，提供结构化图表数据和建议图表类型，并说明渲染限制。
+- 有足够数据支持时才展示图表。
 
-Use these chart choices when supported:
+数据支持时，采用以下图表：
 
-- **融资余额与结构**: entity, lender, product or currency structure and concentration.
-- **融资成本与利率风险**: comparable cost/benchmark trend; otherwise fixed/floating or benchmark exposure structure.
-- **授信与流动性**: facility composition and 7/15/30-day liquidity coverage.
-- **债务到期墙**: 12-month principal maturity wall with eligible coverage sources.
-- **担保及或有风险**: guarantee exposure by guarantor, beneficiary, type or excess-shareholding status.
-- **建议与行动清单**: action status, due-date or amount distribution.
+- **融资资源情况**：授信构成与可提款空间；在途融资状态另行展示。
+- **融资余额及债务结构**：主体、机构、品种、币种或剩余期限结构及集中度。
+- **融资成本分析**：可比成本趋势、存量／新增融资成本及利息／费用拆分；固定／浮动利率敞口单独成组展示。
+- **偿债能力分析**：7／15／30 天资金需求与连续 12 个月到期墙；合格覆盖来源经核实时一并展示。
+- **或有负债分析**：担保敞口与超股比担保状态；仅在源数据支持时展示抵质押／受限资产。
+- **后续跟踪内容及待办清单**：按状态或截止日期统计事项数量。不得将重叠事项金额当作独立债务相加。
 
-### Detail-table requirements
+### 明细表要求
 
-- Show the records or grouped values needed to reproduce the chart.
-- Preserve source identifiers for material debts, facilities, guarantees and actions.
-- Keep original currency beside reporting-currency values when cross-currency conversion occurs.
-- State totals and coverage so chart/table reconciliation can be checked.
+- 展示可复算图表的记录或分组数值。
+- 保留重大债务、授信、担保和行动事项的来源标识。
+- 涉及跨币种换算时，在报告币种数值旁保留原币数值。
+- 说明合计及覆盖范围，以便核对图表一致性。
 
-### Top 10 and Other aggregation
+### 前 10 项与“其他”汇总
 
-Calculate all metrics and risk conclusions from the full validated dataset. Apply Top 10 only to presentation:
+所有指标和风险结论均基于经过校验的全量数据。Top 10 只限制展示范围：
 
-- If an applicable display dimension has 10 or fewer valid items, show all items and do not create “其他”.
-- If it has more than 10 valid items, show the first 10 and one “其他（N项）” row in both chart and detail table.
-- Sum additive balances, principal, interest, limits, exposure and counts from the remaining raw rows.
-- Recalculate rates, costs and tenors for “其他” using the applicable raw-row weights. Show “无法计算” when required inputs are incomplete.
-- Calculate Top 1, Top 5, Top 10 and HHI from uncollapsed full-data categories. Never treat “其他” as one HHI category.
-- Use a stable final tie-breaker such as entity name, facility ID, debt ID or guarantee ID.
-- Disclose: “全量 N 项，展示前 10 项，其余 M 项汇总为其他”, the sorting rule, and that all statistics use full data.
+- 适用展示维度的有效项目不超过 10 项时，全部展示，不生成“其他”。
+- 超过 10 项时，图表及明细表均展示前 10 项和一行“其他（N项）”。
+- 对剩余原始记录中的可加总余额、本金、利息、额度、敞口和数量求和。
+- “其他”的利率、成本及期限按适用的原始记录权重重新计算。仅展示输入完整的加权指标。
+- Top 1、Top 5、Top 10 占比及 HHI（赫芬达尔—赫希曼指数）均基于未合并的全量类别计算。不得将“其他”当作一个类别计算 HHI。
+- 使用稳定的最终并列排序键，如主体名称、授信 ID、债务 ID 或担保 ID。
+- 披露“全量 N 项，展示前 10 项，其余 M 项汇总为其他”、排序规则及所有统计使用全量数据的原则。
 
-Use these domain rankings:
+各业务维度采用以下排序：
 
-| Analysis | Primary order | Secondary order | Stable tie-breaker |
+| 分析对象 | 首要排序 | 次要排序 | 稳定的并列排序键 |
 |---|---|---|---|
-| Entity, lender, product, currency | reporting-currency balance descending | share descending | name ascending |
-| Individual financing | reporting-currency balance descending | maturity date ascending | debt ID ascending |
-| Cost contribution | annualized cost contribution descending; use balance when unavailable | contract rate descending | debt ID ascending |
-| Facility | available amount descending | expiry date ascending | facility ID ascending |
-| Overdue and repayment | overdue first; otherwise due date ascending | due amount descending | debt ID ascending |
-| Guarantee | excess-shareholding or missing-share records first | guarantee exposure descending | guarantee ID ascending |
-| Action | P0, P1, P2 | latest completion date ascending | issue/debt ID ascending |
+| 主体、机构、品种、币种 | 报告币种余额降序 | 占比降序 | 名称升序 |
+| 单笔融资 | 报告币种余额降序 | 到期日升序 | 债务 ID 升序 |
+| 成本贡献 | 年化成本贡献降序；不可用时按余额 | 合同利率降序 | 债务 ID 升序 |
+| 授信 | 可用金额降序 | 到期日升序 | 授信 ID 升序 |
+| 逾期与待还 | 逾期优先；其余按应还日期升序 | 应还金额降序 | 债务 ID 升序 |
+| 担保 | 超股比或股比缺失记录优先 | 担保敞口降序 | 担保 ID 升序 |
+| 行动事项 | P0、P1、P2 | 最晚完成日期升序 | 事项／债务 ID 升序 |
 
-Do not invent missing sort values. Retain the record, use available fields and disclose the limitation.
+不得编造缺失的排序值。保留记录，使用可用字段排序，并披露限制。
 
-For time series, preserve chronology instead of ranking by amount. When more than 10 periods are displayed, show the decision-relevant continuous 10 periods and aggregate the remainder as “其他期间（起始期—结束期）”. Full-period calculations and risk judgments remain unchanged.
+时间序列应保留时间顺序和声明窗口内的每个期间；只有源数据覆盖完整时才可将无活动月份记为零。12 个月到期墙不受 Top 10 限制，不得将月份合并为“其他”。说明窗口从当前未结束月份还是下一完整月份开始，并披露窗口之外的到期金额。
 
-Risk priority overrides amount ranking. If more than 10 risk-priority records exist, disclose the number, amount and earliest date of risk records inside “其他”; do not silently hide them.
+风险优先级高于金额排序。风险优先记录超过 10 项时，在“其他”中披露其数量、金额和最早日期，并另列重大例外事项清单。不得将重大风险隐藏在汇总项中。
 
-Prefer scripts/top10_aggregation.py for deterministic additive totals, weighted values and full-data HHI when records are locally available.
+原始记录在本地可用时，优先使用 `scripts/top10_aggregation.py` 确定性计算可加总金额、加权指标和全量 HHI。
 
-### Narrative requirements
+### 文字分析要求
 
-Conclude after the table using: current state, comparison, cause, impact and recommendation. Separate observed facts from inference. Bind every recommendation to the relevant evidence.
+各业务模块的“分析说明”按主题使用连续编号（1.、2.、3.），每个模块从 1 开始，条数按实际分析主题确定。每项以简短主题开头，依次用“现状”“分析”“建议”三个标签分段。Word 中使用原生编号列表。优先展开影响较大的事项，正文解释表格明细所反映的经营含义。
 
-Reflect both available comparison dimensions in relevant operating narratives, not just the KPI table. Two positive comparisons alone do not establish a continuous trend; reserve statements such as `持续上升` for a supporting time series. A zero residual gap means the stated coverage assumptions close the modeled requirement, not that maturity or execution risk has disappeared.
+这套分析逻辑适用于所有纳入报告的业务模块。按用户需求和已取得的数据选用下列分析角度。
 
-## Action register
+| 业务模块 | 现状 | 分析 | 建议 |
+|---|---|---|---|
+| 融资资源 | 按主体、机构、币种和有效期拆解授信占用与可提款额度 | 找出额度紧张、条件受限或到期前无法动用的授信，量化影响 | 对应具体授信安排续期、解除提款条件或评估备用额度，跟踪可提款金额和可用日期 |
+| 融资余额及债务结构 | 拆解主体、机构、融资品种、原币、期限和大额单笔的余额贡献 | 判断集中度是否在同一批债务上叠加，并结合到期安排、授信和资金来源评估结构是否支持偿付 | 针对相关债务比较有依据的续作、替代渠道或错峰偿付，跟踪覆盖金额、集中度或偿付峰值 |
+| 融资成本 | 按可比口径比较利率、费用及融资结构，识别成本贡献 | 区分利率、费用和权重变动，定位成本压力最大的合同或组合 | 优先复核相关合同的定价、费用或重定价条款，按可比口径跟踪成本改善 |
+| 偿债能力 | 匹配逐期应还本息与按时可用的资金 | 定位缺口的主体、币种、日期和金额，检查资金到账与应还日期是否匹配 | 按债务应还日安排资金，跟踪到账日、可用金额及剩余缺口 |
+| 或有负债 | 按担保方、被担保方、关联债务和责任口径分析敞口 | 定位集中敞口、超股比责任或担保与债务期限错配 | 对应具体担保核实责任上限、解除条件或反担保安排，跟踪剩余敞口 |
+| 后续跟踪 | 盘点有证据的行动状态、期限和依赖 | 找出影响融资落地或偿付的阻塞事项，说明涉及金额及时间 | 明确优先处理对象、下一步、可核验的完成条件及已知责任方 |
 
-Use columns: priority, debt/issue, amount and currency, due date, proposed path, funding source/channel, accountable entity/person, latest completion date, prerequisites, status and backup. Link funding sources to cash accounts, facilities or refinancing arrangements where identifiers are available.
+1. **现状**。说明分析时点、对象及相关余额、占比或变化。用全量分析范围计算分母，从主体、机构、融资品种、原币、期限或单笔中选取能解释结果的维度交叉拆解。单期数据可比较头部与其余项目，并量化主要贡献项。跨币种按原币分别计算，使用经核实的汇率折算后方可做金额比较。具备同口径历史数据时再分析变化及其贡献，有连续时点证据时才判断持续趋势。
+2. **分析**。解释已观察到的结构、变化或异常，说明涉及对象、金额或比例、比较依据及经营影响。例如，主体集中可进一步看头部主体是否由少数单笔主导，以及是否集中于同一机构或品种。区分已观察到的余额构成、待验证的原因和潜在影响。超限或风险等级须引用授权阈值。证据仅支持客观结构时，写明结构及其含义；没有依据的判断省去。剩余缺口为零时，将结论限定在已核实的覆盖假设内。
+3. **建议**。每项建议对应前面的一项发现，明确应处理的主体、品种、机构或债务，以及具体动作和可核验的结果。有依据时补充责任方、完成时点和前置条件。比如，若集中度由少数大额单笔主导，可优先检查这些债务的到期分布和资金渠道，并用复核后的集中度或已确认的资金安排跟踪处理结果。条件尚未具备时，只写有依据的核实或跟踪动作。借新还旧、内部调拨和动用授信按风险与行动规则判断可行性。
 
-Use only these status meanings:
+## 行动台账
 
-- `已落实`: documentary or system evidence confirms completion.
-- `推进中`: an evidenced process has started but is not complete.
-- `待核实`: required confirmation is missing.
-- `备用方案`: contingency only; do not count it as committed liquidity.
+使用以下列：优先级、债务／事项、金额及币种、到期日、建议路径、资金来源／渠道、责任主体／责任人、最晚完成日期、前置条件、状态、备选方案。有标识可用时，将资金来源关联到现金账户、授信或再融资安排。
 
-## Local disclosure after removing the appendix
+行动状态采用 [风险与行动规则](risk-and-actions.md) 中的定义。
 
-Do not create standalone data-quality or methodology/source sections. Preserve these disclosures beside the affected content:
+## 正文口径
 
-- reporting date, consolidation scope, currency, unit and formula coverage for each key metric;
-- source/query time, data time, filters, pagination and entity coverage in relevant notes;
-- FX rate source/date beside cross-currency tables;
-- threshold source beside every qualitative risk label;
-- empty, zero, denied, timeout, failure, stale, conflict and partial coverage as distinct states;
-- exclusions and source identifiers in table notes or delivery statements.
+金额在正文、表格和图表中统一保留两位小数，计算使用原始精度。指标名称、表头和图例直接写明币种及单位。省略累计值、余额加权等常规计算说明，只在理解数据范围、时间区间或业务含义确有需要时注明口径。
 
-## Final self-check
-
-1. Remove any fact or number that lacks a tool result or traceable calculation.
-2. Distinguish empty, zero, denied, timeout, failure, stale, conflict and partial coverage.
-3. Attach date, scope, currency, unit, definition and coverage to key metrics where they appear.
-4. Disclose financing-cost fee basis and included-balance coverage.
-5. Preserve original currency and dated FX provenance.
-6. Stop cross-currency aggregation when a rate is missing.
-7. Pair maturity warnings with cash, facility validity/conditions and committed refinancing.
-8. Prevent repeated use of one liquidity source.
-9. Remove qualitative risk labels without authorized thresholds.
-10. Apply evidence gates to 借新还旧, 内部调拨 and 动用授信.
-11. Complete every action-register field or label the item `待核实`.
-12. Reconcile every section 4-9 chart, detail table and narrative.
-13. Keep unconfirmed plans out of committed coverage.
-14. Confirm the KPI comparison basis or use `无可比数据`.
-15. Confirm that the standard report has no standalone data-quality, visualization or methodology appendix.
-16. Disclose locally how data quality limits each affected conclusion.
-17. Confirm that every applicable dimension above 10 items uses Top 10 + “其他（N项）” in both chart and table.
-18. Confirm that Top 10 changed presentation only and that all totals, weighted metrics, HHI and risk judgments use full data.
+正文只保留理解已展示结果所需的日期、主体范围、币种、单位及计算口径。采用折算或风险分级时，注明对应汇率或阈值依据。省去分页、去重、鉴权、取数联调等过程，以及无数据支持的指标、对比、图表和章节。业务指标采用已确定的计算口径。贷款余额按融资余额明细口径处理。

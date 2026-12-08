@@ -28,23 +28,22 @@ SORT_DISCLOSURE_RE = re.compile(r"按.+?(?:升序|降序)")
 DEFAULT_ALIASES: Dict[str, List[str]] = {
     "operating_overview": ["融资经营分析总览", "融资经营总览"],
     "template_adaptation": ["模板适配说明", "模板适配"],
-    "executive_summary": ["高管决策摘要", "管理层摘要", "执行摘要"],
+    "executive_summary": ["管理决策摘要", "高管决策摘要", "管理层摘要", "执行摘要"],
     "decision_requests": ["需决策或协调事项", "决策事项", "协调事项"],
-    "financing_structure": ["融资余额与结构", "融资结构", "债务结构"],
+    "financing_structure": ["融资余额及债务结构", "融资余额与结构", "融资结构", "债务结构"],
     "cost_rate_risk": ["融资成本与利率风险", "融资成本", "利率风险"],
-    "credit_liquidity": ["授信与流动性", "授信分析", "流动性分析"],
-    "maturity_wall": ["债务到期墙", "到期墙", "偿债压力"],
-    "guarantees": ["担保及或有风险", "担保风险", "或有风险"],
-    "action_register": ["建议与行动清单", "行动清单", "融资建议"],
+    "credit_liquidity": ["融资资源情况", "授信与流动性", "授信分析", "流动性分析"],
+    "maturity_wall": ["偿债能力分析", "债务到期墙", "到期墙", "偿债压力"],
+    "guarantees": ["或有负债分析", "担保及或有风险", "担保风险", "或有风险"],
+    "action_register": ["后续跟踪内容及待办清单", "建议与行动清单", "行动清单", "融资建议"],
 }
 
 REQUIRED_BASE = [
     "operating_overview",
     "executive_summary",
-    "decision_requests",
+    "credit_liquidity",
     "financing_structure",
     "cost_rate_risk",
-    "credit_liquidity",
     "maturity_wall",
     "guarantees",
     "action_register",
@@ -184,7 +183,7 @@ def _content_block_offset(body: str, title: str) -> Optional[int]:
 
 
 def _validate_overview(body: str, errors: List[str]) -> None:
-    if not re.search(r"报告基准日|基准日|reporting\s+date", body, re.IGNORECASE):
+    if not re.search(r"报告日|报告基准日|基准日|reporting\s+date", body, re.IGNORECASE):
         errors.append("missing_reporting_date")
     if not re.search(r"币种|本位币|currency", body, re.IGNORECASE):
         errors.append("missing_currency")
@@ -192,10 +191,11 @@ def _validate_overview(body: str, errors: List[str]) -> None:
         errors.append("missing_unit")
 
 
-def _validate_executive_summary(body: str, errors: List[str]) -> None:
+def _validate_executive_summary(body: str, errors: List[str], available_data: bool = False) -> None:
     for key, title in EXECUTIVE_THEMES.items():
         if not _has_subheading(body, title):
-            errors.append("missing_executive_theme:%s" % key)
+            if not available_data:
+                errors.append("missing_executive_theme:%s" % key)
             continue
         theme = re.search(
             r"^#{3,6}\s+(?:\d+(?:\.\d+)*[.、]?\s*)?%s\s*\n(.*?)(?=^#{3,6}\s|\Z)" % re.escape(title),
@@ -207,6 +207,8 @@ def _validate_executive_summary(body: str, errors: List[str]) -> None:
         elif [int(n) for n in points] != list(range(1, len(points) + 1)):
             errors.append("invalid_executive_numbering:%s" % key)
 
+
+def _validate_kpi_table(body: str, errors: List[str], available_data: bool = False) -> None:
     headers = markdown_table_headers(body)
     kpi_header = next(
         (
@@ -217,26 +219,28 @@ def _validate_executive_summary(body: str, errors: List[str]) -> None:
         None,
     )
     if kpi_header is None:
-        errors.append("missing_kpi_table")
+        if not available_data:
+            errors.append("missing_kpi_table")
         return
 
     normalized = [normalize_table_cell(cell) for cell in kpi_header]
-    if not all(required in normalized for required in REQUIRED_KPI_COLUMNS):
+    required_columns = REQUIRED_KPI_COLUMNS[:2] if available_data else REQUIRED_KPI_COLUMNS
+    if not all(required in normalized for required in required_columns):
         errors.append("invalid_kpi_columns")
     if any("定义" in cell or "覆盖" in cell for cell in normalized):
         errors.append("legacy_kpi_column:definition_coverage")
 
 
-def _validate_analysis_layout(body: str, semantic_key: str, errors: List[str]) -> None:
+def _validate_analysis_layout(body: str, semantic_key: str, errors: List[str], available_data: bool = False) -> None:
     offsets: Dict[str, Optional[int]] = {}
     for block_key, title in CONTENT_BLOCKS.items():
         offsets[block_key] = _content_block_offset(body, title)
-        if offsets[block_key] is None:
+        if offsets[block_key] is None and not available_data:
             errors.append("missing_content_block:%s:%s" % (semantic_key, block_key))
 
-    if all(offset is not None for offset in offsets.values()):
-        if not offsets["chart"] < offsets["table"] < offsets["narrative"]:
-            errors.append("invalid_content_order:%s" % semantic_key)
+    present_offsets = [offset for offset in offsets.values() if offset is not None]
+    if present_offsets != sorted(present_offsets):
+        errors.append("invalid_content_order:%s" % semantic_key)
 
 
 def _validate_top10_disclosure(body: str, semantic_key: str, errors: List[str]) -> None:
@@ -253,7 +257,7 @@ def _validate_top10_disclosure(body: str, semantic_key: str, errors: List[str]) 
         errors.append("incomplete_top10_disclosure:%s" % semantic_key)
 
 
-def validate_report(markdown: str, aliases: Dict[str, List[str]]) -> Dict[str, object]:
+def validate_report(markdown: str, aliases: Dict[str, List[str]], available_data: bool = False) -> Dict[str, object]:
     if not isinstance(markdown, str):
         raise TypeError("markdown must be a string")
     merged_aliases = _merged_aliases(aliases)
@@ -270,7 +274,7 @@ def validate_report(markdown: str, aliases: Dict[str, List[str]]) -> Dict[str, o
             else:
                 detected[key] = section
 
-    required = list(REQUIRED_BASE)
+    required = ["operating_overview"] if available_data else list(REQUIRED_BASE)
     uses_user_template = bool(USER_TEMPLATE_RE.search(markdown))
     if uses_user_template:
         required.append("template_adaptation")
@@ -285,12 +289,20 @@ def validate_report(markdown: str, aliases: Dict[str, List[str]]) -> Dict[str, o
 
     executive = detected.get("executive_summary")
     if executive:
-        _validate_executive_summary(executive["body"], errors)
+        _validate_executive_summary(executive["body"], errors, available_data)
+    # Accept the historical placement in the summary for custom templates.
+    _validate_kpi_table("\n".join(s["body"] for s in (overview, executive) if s), errors, available_data)
+
+    if not uses_user_template:
+        order = [_semantic_key(s["title"], merged_aliases) for s in level_two_sections]
+        expected_order = [key for key in REQUIRED_BASE if key in detected] if available_data else REQUIRED_BASE
+        if order != expected_order:
+            errors.append("invalid_standard_section_order")
 
     for semantic_key in ANALYSIS_SECTIONS:
         section = detected.get(semantic_key)
         if section:
-            _validate_analysis_layout(section["body"], semantic_key, errors)
+            _validate_analysis_layout(section["body"], semantic_key, errors, available_data)
             _validate_top10_disclosure(section["body"], semantic_key, errors)
 
     adaptation = detected.get("template_adaptation")
@@ -339,6 +351,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("report", type=Path, help="Markdown financing report")
     parser.add_argument("--aliases", type=Path, help="JSON map of semantic keys to heading aliases")
     parser.add_argument("--pretty", action="store_true", help="Indent JSON output")
+    parser.add_argument("--available-data", action="store_true", help="Allow optional report modules and comparison columns")
     return parser
 
 
@@ -347,7 +360,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     try:
         markdown = args.report.read_text(encoding="utf-8")
         aliases = _load_aliases(args.aliases)
-        result = validate_report(markdown, aliases)
+        result = validate_report(markdown, aliases, available_data=args.available_data)
     except (OSError, UnicodeError, json.JSONDecodeError, TypeError, ValueError) as exc:
         result = {"valid": False, "error_type": "input_error", "message": str(exc)}
         print(json.dumps(result, ensure_ascii=False, indent=2 if args.pretty else None, sort_keys=True))

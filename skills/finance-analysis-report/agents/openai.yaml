@@ -1,4 +1,4 @@
 interface:
-  display_name: "Finance Analysis Report"
-  short_description: "基于真实数据生成集团融资分析报告"
-  default_prompt: "使用 $finance-analysis-report 查询并校验融资数据，生成可追溯的集团融资分析报告。"
+  display_name: "融资经营分析报告"
+  short_description: "基于司库 MCP 查询结果编制融资经营分析报告"
+  default_prompt: "使用 $finance-analysis-report 根据已取得的司库 MCP 数据，分析融资经营情况并生成报告。"
