@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "report_name": "融资到期结构与加权利率（模拟数据）",
+  "report_date": "2026-12-15",
+  "scope": {"org_ids": ["A", "B"], "contain": false},
+  "output": "融资到期结构_模拟.xlsx",
+  "sources": [
+    {"id": "balances", "file": "balances.json", "row_key": ["detailSource", "id"]}
+  ],
+  "filters": [
+    {"field": "businessStatus", "op": "eq", "value": "DRAWN"},
+    {"field": "endDate", "type": "date", "op": "ge", "value": "2027-01-01"}
+  ],
+  "dimensions": [
+    {"name": "组织", "field": "orgName"},
+    {"name": "机构", "field": "institutionName"},
+    {"name": "品种", "field": "product"}
+  ],
+  "measures": [
+    {"name": "融资余额", "source": "balances", "aggregation": "sum", "field": "availableAmount"},
+    {"name": "合同数", "source": "balances", "aggregation": "distinct_count", "key": ["detailSource", "loanUniqueId"]},
+    {"name": "加权利率", "source": "balances", "aggregation": "weighted_avg", "field": "loanContractRate", "weight": "availableAmount", "rate_unit": "percent"}
+  ],
+  "pivot": {"name": "到期季度", "field": "endDate", "transform": "quarter"},
+  "subtotals": ["组织", "机构"],
+  "currency": {"mode": "convert", "target": "CNY", "rate_date": "2026-12-15", "rates": {"USD": "7.00"}, "reference": "演示汇率"},
+  "layout": {"unit_divisor": 10000, "sheet_name": "到期结构"},
+  "validation": {
+    "no_gaps": true,
+    "min_groups": 3,
+    "controls": [
+      {"currency": "CNY", "measure": "融资余额", "expected": "4000000"},
+      {"currency": "CNY", "measure": "合同数", "expected": 4},
+      {"currency": "CNY", "measure": "加权利率", "expected": "0.03175"}
+    ]
+  }
+}

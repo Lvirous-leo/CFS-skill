@@ -1,0 +1,73 @@
+examples:
+  - id: screenshot-replicate
+    title:
+      zh: 按截图表样复刻报表
+      en: Replicate report from screenshot
+    description:
+      zh: 上传报表截图，查询司库数据生成同表样 Excel
+      en: Upload a report screenshot and generate a matching Excel from treasury data
+    prompt:
+      zh: |-
+        按这张截图的表样生成一样的 Excel：
+
+        截图：{{截图文件路径}}
+        报告日：{{报告日，如 2026-12-15}}
+        组织范围：{{全租户或指定组织}}
+
+        查询司库数据填入，保留表样的列、分组和总计行，完成后校验合计。
+      en: |-
+        Generate an Excel matching this screenshot template:
+
+        Screenshot: {{screenshot file path}}
+        Report date: {{e.g. 2026-12-15}}
+        Org scope: {{all tenants or specific org}}
+
+        Query treasury data, keep the template columns, grouping and total rows, and verify totals.
+  - id: xlsx-template-fill
+    title:
+      zh: Excel 模板填数
+      en: Fill Excel template
+    description:
+      zh: 在用户 Excel 模板副本上按映射填数，保留原格式与公式
+      en: Fill a copy of the user's Excel template, preserving formats and formulas
+    prompt:
+      zh: |-
+        把司库数据填进这份模板：
+
+        模板：{{xlsx 文件路径}}
+        填写区域：{{sheet 名与起始行，如 第一个 sheet 第 7 行起}}
+        报告日：{{报告日}}
+
+        行数不固定往下追加，保留合并单元格和公式，原模板不要改动，完成后回读校验。
+      en: |-
+        Fill treasury data into this template:
+
+        Template: {{xlsx file path}}
+        Target area: {{sheet and start row, e.g. first sheet from row 7}}
+        Report date: {{report date}}
+
+        Append rows as needed, preserve merges and formulas, do not modify the original, and read back to verify.
+  - id: standard-list-report
+    title:
+      zh: 标准一览表快速出具
+      en: Quick standard list report
+    description:
+      zh: 按公司标准口径出具授信/余额/待还等一览表
+      en: Produce standard credit / balance / repayment list reports
+    prompt:
+      zh: |-
+        出具{{报表名称，如融资机构余额分布}}：
+
+        报告日：{{报告日}}
+        组织范围：{{组织及是否含下级}}
+        币种与单位：{{如原币、元}}
+
+        按标准口径取数聚合，生成 Excel 并附口径说明。
+      en: |-
+        Produce {{report name, e.g. financing institution balance distribution}}:
+
+        Report date: {{report date}}
+        Org scope: {{org and whether to include subsidiaries}}
+        Currency and unit: {{e.g. original currency, yuan}}
+
+        Query and aggregate per standard rules, generate Excel with a methodology note.

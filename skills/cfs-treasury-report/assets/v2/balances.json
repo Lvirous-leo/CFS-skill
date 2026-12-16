@@ -1,0 +1,124 @@
+{
+  "scope": {
+    "org_ids": [
+      "A",
+      "B"
+    ],
+    "contain": false
+  },
+  "report_date": "2026-12-15",
+  "fetched_at": "2026-12-15T12:00:00+08:00",
+  "total": 7,
+  "size": 4,
+  "pages": 2,
+  "page_data": [
+    {
+      "current": 1,
+      "records": [
+        {
+          "id": "1",
+          "detailSource": "FINANCE",
+          "orgId": "A",
+          "orgName": "华东公司",
+          "institutionName": "甲行",
+          "product": "流贷",
+          "availableAmount": "1000000",
+          "loanContractRate": "3",
+          "loanUniqueId": "L1",
+          "currencyCode": "CNY",
+          "businessStatus": "DRAWN",
+          "endDate": "2027-03-21"
+        },
+        {
+          "id": "2",
+          "detailSource": "FINANCE",
+          "orgId": "A",
+          "orgName": "华东公司",
+          "institutionName": "甲行",
+          "product": "流贷",
+          "availableAmount": "100000",
+          "loanContractRate": "5",
+          "loanUniqueId": "L2",
+          "currencyCode": "USD",
+          "businessStatus": "DRAWN",
+          "endDate": "2027-06-30"
+        },
+        {
+          "id": "3",
+          "detailSource": "FINANCE",
+          "orgId": "A",
+          "orgName": "华东公司",
+          "institutionName": "乙行",
+          "product": "流贷",
+          "availableAmount": "200000",
+          "loanContractRate": "4",
+          "loanUniqueId": "L3",
+          "currencyCode": "CNY",
+          "businessStatus": "DRAWN",
+          "endDate": "2027-03-21"
+        },
+        {
+          "id": "4",
+          "detailSource": "FINANCE",
+          "orgId": "A",
+          "orgName": "华东公司",
+          "institutionName": "乙行",
+          "product": "流贷",
+          "availableAmount": "100000",
+          "loanContractRate": "4",
+          "loanUniqueId": "L3",
+          "currencyCode": "CNY",
+          "businessStatus": "DRAWN",
+          "endDate": "2027-06-30"
+        }
+      ]
+    },
+    {
+      "current": 2,
+      "records": [
+        {
+          "id": "5",
+          "detailSource": "FINANCE",
+          "orgId": "B",
+          "orgName": "华南公司",
+          "institutionName": "乙行",
+          "product": "项目贷",
+          "availableAmount": "1500000",
+          "loanContractRate": "2.5",
+          "loanUniqueId": "L4",
+          "currencyCode": "CNY",
+          "businessStatus": "DRAWN",
+          "endDate": "2027-03-21"
+        },
+        {
+          "id": "6",
+          "detailSource": "FINANCE",
+          "orgId": "B",
+          "orgName": "华南公司",
+          "institutionName": "乙行",
+          "product": "项目贷",
+          "availableAmount": "500000",
+          "loanContractRate": "2.5",
+          "loanUniqueId": "L4",
+          "currencyCode": "CNY",
+          "businessStatus": "DRAWN",
+          "endDate": "2027-06-30"
+        },
+        {
+          "id": "7",
+          "detailSource": "FINANCE",
+          "orgId": "A",
+          "orgName": "华东公司",
+          "institutionName": "乙行",
+          "product": "项目贷",
+          "availableAmount": "999",
+          "loanContractRate": "2",
+          "loanUniqueId": "L5",
+          "currencyCode": "CNY",
+          "businessStatus": "SETTLED",
+          "endDate": "2027-03-21"
+        }
+      ]
+    }
+  ]
+}
