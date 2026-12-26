@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build Top-N display rows while retaining full-data financial calculations."""
 
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from typing import Any, Callable, Dict, Iterable, Mapping, Optional, Sequence, Tuple
 
 
@@ -9,6 +9,32 @@ def _decimal(value: Any) -> Decimal:
     if isinstance(value, Decimal):
         return value
     return Decimal(str(value))
+
+
+def rate_components(
+    balance: Any, annual_rate: Any, term_days: Any, basis_days: Any
+) -> Dict[str, Decimal]:
+    """Return additive weights for one validated snapshot, with rate as a fraction."""
+    try:
+        principal, rate, days, basis = map(
+            _decimal, (balance, annual_rate, term_days, basis_days)
+        )
+    except InvalidOperation as exc:
+        raise ValueError("Missing or non-numeric rate input") from exc
+    if not all(value.is_finite() for value in (principal, rate, days, basis)):
+        raise ValueError("Rate inputs must be finite")
+    if principal <= 0 or days <= 0 or basis <= 0:
+        raise ValueError("Outstanding principal, term and day basis must be positive")
+    return {
+        "weighted_interest": principal * rate * days / basis,
+        "weighted_principal": principal * days / basis,
+    }
+
+
+def weighted_average_rate(totals: Mapping[str, Any]) -> Optional[Decimal]:
+    """Calculate the snapshot rate from summed components, before display rounding."""
+    weight = _decimal(totals["weighted_principal"])
+    return _decimal(totals["weighted_interest"]) / weight if weight > 0 else None
 
 
 def aggregate_top_n(

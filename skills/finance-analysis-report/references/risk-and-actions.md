@@ -12,6 +12,8 @@
 
 ## 到期墙与流动性覆盖
 
+先按[组织资金余额与待还本息匹配](metrics-and-formulas.md#组织资金余额与待还本息匹配)评估自有资金。综合覆盖沿用同一笔合格现金，已占用的资金不再分配。调拨获确认后按实际可用时间同步扣减调出方、增加调入方，集团合计消除内部转移。自有资金余缺为负表示不足，以下综合缺口为正表示仍需筹措。
+
 对未来 7、15、30 天及至少 12 个按月期间，展示本金、可可靠取得的利息、占融资总额的比例、合格现金、无条件可提款授信、已承诺再融资、覆盖总额及剩余缺口。
 
 - `eligible_coverage = drawable_cash + unconditionally_drawable_credit + committed_refinancing_available_before_due_date`

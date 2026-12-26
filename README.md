@@ -6,7 +6,7 @@ Reusable Codex Skills managed in one repository. Each Skill lives in `skills/<sk
 
 | Skill | Purpose | Path | Status |
 |---|---|---|---|
-| `finance-analysis-report` | Generate traceable group financing analysis reports from tool-returned data, with debt, credit, maturity, guarantee, multi-currency, and Word-template controls. | [`skills/finance-analysis-report/`](skills/finance-analysis-report/) | Active |
+| `finance-analysis-report` | Analyze supplied data files directly or use treasury MCP results. Report snapshot weighted interest rates and match cash to 7/15/30-day debt service by organization and currency. Supports Word templates. | [`skills/finance-analysis-report/`](skills/finance-analysis-report/) | Active |
 | `cfs-treasury-report` | Generate and verify treasury Excel reports from CFS data, with template filling, currency conversion, weighted rates, subtotals, and pivot tables. | [`skills/cfs-treasury-report/`](skills/cfs-treasury-report/) | Active |
 | `product-design-system` | Apply the Product visual system to websites, landing pages, dashboards, product UI, decks, email layouts, newsletters, and posters. | [`skills/product-design-system/`](skills/product-design-system/) | Active |
 | `prd` | Create, update, or review Chinese enterprise PRDs with scoped changes, business-boundary checks, source reconciliation, and acceptance review while preserving established document styles. | [`skills/prd/`](skills/prd/) | Active |

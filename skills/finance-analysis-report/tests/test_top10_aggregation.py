@@ -7,7 +7,12 @@ from pathlib import Path
 SCRIPT_DIR = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPT_DIR))
 
-from top10_aggregation import aggregate_top_n, full_data_hhi
+from top10_aggregation import (
+    aggregate_top_n,
+    full_data_hhi,
+    rate_components,
+    weighted_average_rate,
+)
 
 
 class TopTenAggregationTests(unittest.TestCase):
@@ -40,21 +45,46 @@ class TopTenAggregationTests(unittest.TestCase):
         self.assertEqual(result["display_rows"][-1]["amount"], Decimal("1"))
         self.assertEqual(result["full_totals"]["amount"], Decimal("66"))
 
-    def test_other_weighted_rate_is_recalculated_from_raw_rows(self):
+    def test_other_and_total_use_snapshot_rate_components(self):
+        # Ten zero-rate debts still contribute weight. The last two use different bases.
         rows = [
-            {"name": "项目%02d" % i, "amount": Decimal("100"), "rate": Decimal(i)}
-            for i in range(1, 13)
+            {"name": str(i), **rate_components(5, 0, 365, 365)}
+            for i in range(10)
+        ] + [
+            {"name": "A", **rate_components(200 - 100, "0.03", 180, 360)},
+            {"name": "B", **rate_components(100, "0.06", 365, 365)},
         ]
 
         result = aggregate_top_n(
             rows,
             label_field="name",
-            additive_fields=("amount",),
-            weighted_fields={"rate": ("rate", "amount")},
-            sort_key=lambda row: (-row["rate"], row["name"]),
+            additive_fields=("weighted_interest", "weighted_principal"),
+            sort_key=lambda row: row["name"],
         )
 
-        self.assertEqual(result["display_rows"][-1]["rate"], Decimal("1.5"))
+        other = result["display_rows"][-1]
+        self.assertEqual(other["weighted_interest"], Decimal("7.5"))
+        self.assertEqual(other["weighted_principal"], Decimal("150"))
+        self.assertEqual(weighted_average_rate(other), Decimal("0.05"))
+        self.assertEqual(weighted_average_rate(result["full_totals"]), Decimal("0.0375"))
+
+    def test_snapshot_missing_is_not_zero(self):
+        self.assertEqual(weighted_average_rate(rate_components(100, 0, 90, 360)), 0)
+        self.assertIsNone(weighted_average_rate({"weighted_interest": 0, "weighted_principal": 0}))
+        for args in ((100, None, 90, 360), (100, "NaN", 90, 365), (100, "0.03", 90, None),
+                     (100, "0.03", 90, 0), (100, "0.03", -1, 360), (0, "0.03", 90, 360)):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                rate_components(*args)
+
+    def test_generic_weighted_metric(self):
+        rows = [{"name": name, "amount": amount, "days": days}
+                for name, amount, days in (("A", 10, 5), ("B", 2, 15), ("C", 3, 20))]
+        result = aggregate_top_n(
+            rows, label_field="name", additive_fields=("amount",),
+            weighted_fields={"days": ("days", "amount")},
+            sort_key=lambda row: row["name"], limit=1,
+        )
+        self.assertEqual(result["display_rows"][-1]["days"], Decimal("18"))
 
     def test_hhi_uses_full_rows_not_aggregated_other(self):
         rows = [{"name": str(i), "amount": Decimal("10")} for i in range(11)]
@@ -97,20 +127,20 @@ class TopTenAggregationTests(unittest.TestCase):
 
     def test_zero_weight_returns_unavailable_weighted_metric(self):
         rows = [
-            {"name": "A", "amount": Decimal("0"), "rate": Decimal("3")},
-            {"name": "B", "amount": Decimal("0"), "rate": Decimal("4")},
+            {"name": "A", "amount": Decimal("0"), "days": Decimal("3")},
+            {"name": "B", "amount": Decimal("0"), "days": Decimal("4")},
         ]
 
         result = aggregate_top_n(
             rows,
             label_field="name",
             additive_fields=("amount",),
-            weighted_fields={"rate": ("rate", "amount")},
+            weighted_fields={"days": ("days", "amount")},
             sort_key=lambda row: row["name"],
             limit=1,
         )
 
-        self.assertIsNone(result["display_rows"][-1]["rate"])
+        self.assertIsNone(result["display_rows"][-1]["days"])
 
 
 if __name__ == "__main__":
