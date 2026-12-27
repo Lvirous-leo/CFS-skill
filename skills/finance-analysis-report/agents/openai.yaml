@@ -1,4 +1,4 @@
 interface:
   display_name: "融资经营分析报告"
-  short_description: "优先使用提供的数据文件，按统计日分析融资余额、利率及偿债能力"
-  default_prompt: "使用 $finance-analysis-report 编制融资经营分析报告。有业务数据文件时直接分析，无需查询 MCP。按统计日未还本金、执行利率、期限和计息基准计算加权平均利率。"
+  short_description: "优先使用提供的数据文件，结合行业和项目分析融资结构、利率与偿债能力"
+  default_prompt: "使用 $finance-analysis-report 编制融资经营分析报告。有业务数据文件时直接分析，无需查询 MCP。结合行业经营周期解释融资结构，按项目核对融资占用、回款与待还本息。按统计日未还本金、执行利率、期限和计息基准计算加权平均利率。"
