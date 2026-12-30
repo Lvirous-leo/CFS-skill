@@ -10,6 +10,8 @@ For multi-customer requests, group common problems and identify which difference
 
 ## Business Objects and Ownership
 
+For a configuration that generates results, trace the configuration, task, output and archive separately where applicable. Ask which values follow the latest settings, which belong to the original execution, and which permissions must be checked again. Distinguish file ownership from data scope. Before merging views or dropping repeated columns, test a historical row whose values differ from the current parent.
+
 Before relying on screen boundaries, identify the relevant business objects and their responsibilities:
 
 - What fact or decision does each object own? Who creates and maintains it?

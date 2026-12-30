@@ -87,6 +87,10 @@ Keep field description, calculation rule, and action behavior separate. A field 
 
 ## Update Discipline
 
+- Identify whether a reference specifies layout, a component, wording, or a business rule. For an illustrative prototype, use business evidence for permissions, data selection and states. Reusing a component does not import its sample fields or workflows.
+- After offline work or concurrent edits, compare the last read, the latest online version and the proposed changes by section. Merge only the intended changes. Preserve manual edits and deletions, links, mentions and other images. Removing a pending section does not resolve its questions. Check consequential gaps separately without automatically restoring the section.
+- Verify the target and revision before writing. Use the latest revision guard where supported and compare again on conflict. Read back text and linked resources after saving. Check every screenshot affected by shared layout changes.
+
 - Treat the current PRD as the style authority, not a generic software PRD template.
 - Do not introduce `REQ-001`, user-story tables, evidence levels, or GO/HOLD sections unless the user asks for that format.
 - Do not remove user-added fields, options, statuses, or wording because they are absent from an older prototype.
@@ -99,6 +103,7 @@ Keep field description, calculation rule, and action behavior separate. A field 
 - For any screenshot task, read and follow the prototype screenshot procedure in [English writing-style reference](references/writing-style.en.md).
 - Before capture, map each populated prototype row as `PRD row → OpenDesign page → functional region → interaction state → screenshot count`. The image must support the observable content described in that row.
 - Add one relevant image to every populated Prototype cell when the user requests screenshots.
+- Honor explicit full-page requests and verify state and legibility. Use the following crop guidance when scope is unspecified.
 - Capture the exact functional region and state. Do not use a full browser viewport when it leaves the relevant content small, preserves unrelated navigation or chrome, or creates large blank areas.
 - Use a list/query crop for list rules, a module crop for field rules, and a dedicated dialog, drawer, comparison, risk-panel, or flow crop for its behavior. Split a long module into multiple readable images when one image would make its text too small.
 - Reuse a screenshot only when several rows genuinely describe the same visible surface and interaction state.

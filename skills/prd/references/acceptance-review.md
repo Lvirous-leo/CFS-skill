@@ -25,6 +25,10 @@ Example: a requirement has two linked applications and one is withdrawn. Check t
 
 ## Compare Decisions, PRD, and Prototype
 
+For generated outputs, try a change of owner before retry, a relative date crossing a period boundary, a revoked user's saved link, or an archive timeout after the file was saved. Verify whether retry reuses a record and which inputs are resolved again. Keeping the original ID alone settles neither dates nor permissions.
+
+For AI steps, compare the task prompt, tool access, data visible to the model, model response, internal checks, final file and success condition. Removing a progress view or validation report changes the UI. Verify separately whether background checks still apply.
+
 For each material change, compare the applicable user decision, the exact PRD rule, and the relevant visible prototype behavior. Record evidence locations during work; do not force new IDs or source tables into the user's PRD.
 
 Classify differences as nonconflicting additions, explicit conflicts, or unknowns using the source rules in SKILL.md. Absence of a rule from a screen does not prove absence of that business requirement.

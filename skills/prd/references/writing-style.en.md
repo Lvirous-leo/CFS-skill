@@ -10,6 +10,9 @@ On 2026-10-30, the user further specified that generated PRDs must match their l
 
 ### Expression and Detail
 
+- With a prototype, lead with triggers, results and exceptions the image cannot show. Keep visible routine steps short. State each rule once under its owner and describe only differences elsewhere. Preserve consequential permissions, calculation conventions, state changes and irreversible effects.
+- Before shortening a passage, ask whether its removal changes the expected result or acceptance decision. For example, “Show the failure reason below the status. Regenerate only failed tasks under active templates, using the existing record.” Apply the actual module rules.
+
 - Read the complete relevant module and the closest user-authored chapter. Identify row boundaries, field order, numbering, sentence patterns, and information density. For matching logic, reuse the sentence structure and replace only business objects that actually differ; do not reorganize it into a different document style.
 - Preserve existing column labels, such as Prototype / Requirements Analysis. Use one row per page, drawer, dialog, or related modification module. Retain the sample's hierarchy, including `1.` → `a.` → `i.` or nested numeric numbering, and its three-column, two-column, or item-based structure. Keep fields under their owning modules, such as Basic Information; do not flatten nested entries into long paragraphs.
 - State functions and actions directly: "The list includes...", "Filter...", "Click... to open/enter...", "If..., then...", and "When..., notify... to update...". Each item describes one action or a tightly related group of rules. Use the next numbering level when elaboration is necessary.
@@ -187,6 +190,8 @@ Before capture, record at least:
 The screenshot must support the visible fields, actions, feedback, and states described in that row. Do not capture full pages first and assign them to requirement rows afterward.
 
 ### 9.2 Capture the Exact Functional Region
+
+When full pages are explicitly requested, capture the state for each relevant row in context and check readability. Otherwise use the region rules below.
 
 - **Lists and queries:** include relevant query conditions, summaries, page actions, columns, row operations, pagination, or empty state; exclude unrelated areas.
 - **Forms and fields:** capture the owning form module with labels, controls, required marks, defaults, and visible linkage.
